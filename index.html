@@ -365,5 +365,31 @@
   </div>
   </div>
   </footer>
+  <form id="orderForm">
+  <h2>Order karo</h2>
+  <input name="name" placeholder="Naam" required>
+  <input name="phone" type="tel" placeholder="Phone" required>
+  <input name="item" placeholder="Kaunsa shake?" required>
+  <button type="submit">Order bhejo</button>
+</form>
+
+<script>
+  document.getElementById("orderForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    try {
+      const res = await fetch("https://armaan-api.akhan925147.workers.dev/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      const data = await res.json();
+      alert(data.message);
+      if (res.ok) form.reset();
+    } catch {
+      alert("Order nahi gaya, dobara try karo");
+    }
+  });
+</script>
 </body>
 </html>
