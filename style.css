@@ -1415,3 +1415,31 @@ footer {
   }
 
 }
+
+#orderForm {
+  max-width: 400px;
+  margin: 60px auto;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #fff5e1;
+  border-radius: 20px;
+  text-align: center;
+}
+#orderForm h2 { color: #e91e63; }
+#orderForm input {
+  padding: 12px;
+  border: 2px solid #f8bbd0;
+  border-radius: 10px;
+  font-size: 16px;
+}
+#orderForm button {
+  padding: 12px;
+  border: none;
+  border-radius: 30px;
+  background: #e91e63;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
